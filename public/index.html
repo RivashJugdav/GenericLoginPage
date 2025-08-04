@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="#">
+    <link rel="shortcut icon" type="image/x-icon" href="#">
+    <title>LandingPage Login</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Add Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-left">
+                <div class="nav-text">
+                    <span>Landing</span>
+                    <span>Page</span>
+                </div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/User_icon-cp.svg" alt="logo" class="logo">
+            </div>
+            <div class="nav-right">
+                <div class="language-select">
+                    <button class="language-btn">
+                        <span class="current-lang">English (UK)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="language-dropdown">
+                        <a href="#" class="language-option" data-lang="en">English (UK)</a>
+                        <a href="#" class="language-option" data-lang="es">Español</a>
+                        <a href="#" class="language-option" data-lang="fr">Français</a>
+                    </div>
+                </div>
+                <a href="#" class="contact-link">Contact us</a>
+                <div class="more-services">
+                    <button class="services-btn">
+                        <span>More services</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="services-dropdown">
+                        <a href="#" class="service-option">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Security Settings</span>
+                        </a>
+                        <a href="#" class="service-option">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Account Management</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <h1>Welcome to LandingPage</h1>
+
+        <!-- Initial Login Form -->
+        <form id="login-form">
+            <div id="initial-login" class="login-box">
+                <div class="lock-icon">
+                    <i class="fas fa-lock fa-2x"></i>
+                </div>
+                <h2>Login to your account</h2>
+
+                <div class="form-group">
+                    <div class="custom-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input type="text" id="userId" name="userId" placeholder="User ID or Email" required>
+                </div>
+
+                <div class="form-group">
+                    <div class="custom-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <input type="text" id="groupId" name="groupId" placeholder="Group ID" required>
+                </div>
+
+                <button type="submit" class="continue-btn">Continue</button>
+
+                <div class="form-footer">
+                    <label class="remember-me">
+                        <input type="checkbox">
+                        <span>Remember Me</span>
+                    </label>
+                    <a href="#" class="help-link">Need help?</a>
+                </div>
+
+                <a href="#" class="device-token">
+                    <i class="fas fa-key"></i>
+                    <span>Activate Device Token</span>
+                </a>
+            </div>
+        </form>
+
+        <!-- Authentication Form -->
+        <form id="auth-form" class="login-box" style="display: none;">
+            <button id="back-btn" class="back-btn" type="button">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+
+            <div class="lock-icon">
+                <i class="fas fa-shield-alt fa-2x"></i>
+            </div>
+            <h2>Login Authentication</h2>
+
+            <div class="auth-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-btn active" data-tab="physical">Physical Token</button>
+                    <button type="button" class="tab-btn" data-tab="s2b">L2P App</button>
+                    <button type="button" class="tab-btn" data-tab="password">Password</button>
+                </div>
+
+                <div class="tab-content" id="physical-content">
+                    <p class="tab-instruction">Use your physical token to generate a one-time security PIN.</p>
+                    <div class="pin-grid">
+                        <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="PIN digit 1">
+                        <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="PIN digit 2">
+                        <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="PIN digit 3">
+                        <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="PIN digit 4">
+                        <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="PIN digit 5">
+                        <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="PIN digit 6">
+                        <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="PIN digit 7">
+                        <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="PIN digit 8">
+                    </div>
+                    <div class="auth-buttons">
+                        <button type="submit" class="continue-btn">Login</button>
+                        <a href="#" class="device-token-link">
+                            <i class="fas fa-key"></i>
+                            <span>Activate Device Token</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="s2b-content" style="display: none;">
+                    <div id="qr-error-view">
+                        <p class="tab-instruction">Scan the QR code below with the LandingPage mobile app. Don't have the app? Download from 
+                            <a href="#" class="app-link">App Store</a> or 
+                            <a href="#" class="app-link">Google Play</a> or 
+                            <a href="#" class="app-link">Huawei Gallery</a>
+                        </p>
+                        <div class="qr-error-container">
+                            <div class="qr-error-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <p class="error-message">Could not generate QR code. Please refresh or use Mobile OTP</p>
+                        </div>
+                        <div class="help-section">
+                            <a href="#" class="help-link">Need help?</a>
+                        </div>
+                        <div class="alternative-login">
+                            <a href="#" id="switch-to-otp" class="switch-login-link">Login with OTP instead</a>
+                        </div>
+                    </div>
+
+                    <div id="otp-input-view" style="display: none;">
+                        <p class="tab-instruction">Enter the 8-digit OTP code shown in the LandingPage mobile app.</p>
+                        <div class="pin-grid">
+                            <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                            <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                            <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                            <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                            <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                            <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                            <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                            <input type="text" class="pin-input" name="pin[]" maxlength="1" pattern="[0-9]" inputmode="numeric">
+                        </div>
+                        <div class="auth-buttons">
+                            <button type="submit" class="continue-btn">Login</button>
+                        </div>
+                        <div class="alternative-login">
+                            <a href="#" id="switch-to-qr" class="switch-login-link">Login with QR code instead</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="password-content" style="display: none;">
+                    <p class="tab-instruction">Please enter your password to continue.</p>
+                    <div class="form-group">
+                        <div class="custom-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+                    <div class="auth-buttons">
+                        <button type="submit" class="continue-btn">Continue</button>
+                        <a href="#" class="device-token-link">
+                            <i class="fas fa-key"></i>
+                            <span>Activate Device Token</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+                    <!-- Customer Satisfaction Survey Form -->
+        <form id="survey-form" class="login-box" style="display: none;">
+            <div class="lock-icon">
+                <i class="fas fa-comments fa-2x"></i>
+            </div>
+            <h2>Customer Satisfaction Survey</h2>
+            <p class="tab-instruction">Please help us improve our services by completing this short survey.</p>
+
+            <!-- Overall Satisfaction -->
+            <div class="form-group">
+                <label class="survey-label">How satisfied are you with our LandingPage service?</label>
+                <div class="rating-group">
+                    <label class="rating-option">
+                        <input type="radio" name="satisfaction" value="5" required>
+                        <span>Very Satisfied</span>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="satisfaction" value="4">
+                        <span>Satisfied</span>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="satisfaction" value="3">
+                        <span>Neutral</span>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="satisfaction" value="2">
+                        <span>Dissatisfied</span>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="satisfaction" value="1">
+                        <span>Very Dissatisfied</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Ease of Use -->
+            <div class="form-group">
+                <label class="survey-label">How easy was it to navigate our platform?</label>
+                <div class="rating-group">
+                    <label class="rating-option">
+                        <input type="radio" name="ease_of_use" value="5" required>
+                        <span>Very Easy</span>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="ease_of_use" value="4">
+                        <span>Easy</span>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="ease_of_use" value="3">
+                        <span>Moderate</span>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="ease_of_use" value="2">
+                        <span>Difficult</span>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="ease_of_use" value="1">
+                        <span>Very Difficult</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Additional Comments -->
+            <div class="form-group">
+                <label class="survey-label">Do you have any additional feedback?</label>
+                <textarea id="feedback" name="feedback" rows="4" placeholder="Please share your thoughts..."></textarea>
+            </div>
+
+            <button type="submit" class="continue-btn">Submit Feedback</button>
+        </form>
+
+        <!-- QuickServe section -->
+        <div class="quickserve">
+            <h3>YouServe</h3>
+            <div class="quickserve-options">
+                <a href="#" class="quickserve-option">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Support<br>Track-Delivery</span>
+                </a>
+                <a href="#" class="quickserve-option">
+                    <i class="fas fa-headset"></i>
+                    <span>Support<br>Centre</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-links">
+            <a href="#">Legal Notice</a>
+            <span class="separator">|</span>
+            <a href="#">Service Guides</a>
+            <span class="separator">|</span>
+            <a href="#">Security Centre</a>
+            <span class="separator">|</span>
+            <a href="#">System Requirements</a>
+            <span class="separator">|</span>
+            <span class="copyright">Landing Page © 2021</span>
+        </div>
+    </footer>
+    <script src="./script.js"></script>
+</body>
+</html>

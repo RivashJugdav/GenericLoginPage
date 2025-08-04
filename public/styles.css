@@ -1,0 +1,777 @@
+/* ===== Font Imports ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+@import url('https://db.onlinewebfonts.com/c/337662599eff2302290ca1dabb6411ee?family=Ekster+Medium');
+@import url('https://db.onlinewebfonts.com/c/92eec859dbe9cb3eae105181b809a1a9?family=Bw+Modelica+SS01+Thin');
+
+/* ===== CSS Variables ===== */
+:root {
+    --primary-color: #0066CC;
+    --secondary-color: #0070EB;
+    --text-color: rgb(6, 29, 51);
+    --dropdown-bg: #ffffff;
+    --dropdown-hover: #f5f5f5;
+    --border-color: rgb(221, 221, 221);
+    --hover-color: rgb(80, 220, 255);
+    --gradient-start: #1D337F;
+    --gradient-end: #0066CC;
+}
+
+/* ===== Reset and Base Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1D337F 0%, #0066CC 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Header Styles ===== */
+header {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    background: transparent;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-text {
+    font-family: "Bw Modelica SS01 Thin";/* Match the font with your design */
+    display: flex;
+    align-items: center; /* Vertically align the text and logo */
+    position: absolute;
+    top: 35px; /* Adjust as needed */
+    left: 60px; /* Adjust as needed */
+    gap: 10px; /* Spacing between text and logo */
+    flex-direction: column; /* Stack the text vertically */
+    font-size: 14px; /* Adjust font size */
+    font-weight: bolder;
+    color: white; /* Adjust text color */
+    text-align: left; /* Align text to the left */
+    line-height: 0.5; /* Reduce space between stacked words */
+}
+
+.logo {
+    width: 30px; /* Adjust size as needed */
+    height: auto;
+    position: absolute; /* Allow precise positioning */
+    top: 20px; /* Distance from the top of the page */
+    left: 20px; /* Distance from the left of the page */
+    cursor: pointer;
+    z-index: 100; /* Ensure it stays above other elements */
+    
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.language-select {
+    position: relative;
+    font-family: "Ekster Medium";
+}
+
+.language-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    font-family: inherit;
+}
+
+.language-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--dropdown-bg);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-width: 120px;
+    z-index: 1000;
+}
+
+.language-dropdown.show {
+    display: block;
+}
+
+.language-option {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.language-option:hover {
+    background: var(--dropdown-hover);
+}
+
+.contact-link, .more-services {
+    font-family: "Ekster Medium";
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.more-services {
+    position: relative;
+    font-family: "Ekster Medium";
+}
+
+.services-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    font-family: inherit;
+}
+
+.services-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--dropdown-bg);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-width: 200px;
+    z-index: 1000;
+}
+
+.services-dropdown.show {
+    display: block;
+}
+
+.service-option {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.service-option:hover {
+    background: var(--dropdown-hover);
+}
+
+.service-option i {
+    width: 20px;
+    color: var(--primary-color);
+}
+
+.more-services i {
+    order: -1; /* This moves the icon to the left */
+}
+
+.contact-link:hover, .more-services:hover {
+    opacity: 0.9;
+}
+
+/* ===== Main Content ===== */
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-family: "Ekster Medium";
+    color: white;
+    letter-spacing: 0.5px;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    font-weight: normal;
+}
+
+/* ===== Login Box ===== */
+.login-box {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    width: 496px;
+    height: auto; /* Changed from fixed height to auto */
+    min-height: 421.19px;
+    margin: 0 auto;
+    text-align: left;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+    position: relative; /* Added for absolute positioning of device token */
+    padding-bottom: 80px; /* Add space for device token */
+}
+
+.lock-icon {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.login-box h2 {
+    font-family: "Ekster Medium";
+    color: rgb(82, 83, 85);
+    letter-spacing: 0.34px;
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.custom-icon {
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    left: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.custom-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ===== Form Styles ===== */
+.form-group {
+    margin-bottom: 0.65rem; /*gap between user ID group ID fields*/
+    position: relative;
+}
+
+.form-group input {
+    border: 1px solid rgb(221, 221, 221);
+    text-align: left;
+    font-family: Inter;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    letter-spacing: 0px;
+    transition-property: all;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 5px 12px 10px 44px;
+    text-overflow: ellipsis;
+    color: rgb(6, 29, 51);
+    text-indent: 0px;
+    border-radius: 6px;
+
+}
+
+.form-group input:hover {
+    border-color: rgb(80, 220, 255);
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #0066CC;
+}
+
+/* ===== Button Styles ===== */
+.continue-btn {
+    width: 97%;
+    height: 47px;
+    background-color: rgb(0, 112, 235);
+    color: white;
+    border: none;
+    border-radius: 28px;
+    cursor: pointer;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 500;
+    letter-spacing: 0px;
+    margin: 0rem 1.5rem 0rem 0.5rem;
+}
+
+.continue-btn:hover {
+    background-color: #0052a3;
+}
+
+.device-token-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    padding: 1.4rem;
+    background-color: #f5f5f5;
+    transition: background-color 0.2s ease;
+    border-radius: 0 0 10px 10px;
+}
+
+.device-token-link:hover {
+    background-color: rgba(229, 229, 229, 0.7);
+}
+
+.token-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.device-token-link span {
+    color: #0070EB;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+/* Remember Me and Help Link */
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0;
+    padding-bottom: 1rem 0 1.5rem 0;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgb(6, 29, 51);
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+    letter-spacing: 0px;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgb(217, 217, 217);
+    border-radius: 2px;
+}
+
+.help-link {
+    color: rgb(0, 112, 235);
+    text-decoration: none;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 500;
+    letter-spacing: 0px;
+}
+
+/* Device Token Link */
+.device-token {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(229, 229, 229, 0.5);
+    padding: 1.4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0 0 10px 10px;
+    text-decoration: none;
+    border-top: 1px solid #ddd;
+}
+
+.device-token span {
+    color: #0070EB;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+
+/* Back Button */
+.back-btn {
+    background: none;
+    border: none;
+    color: #0066CC;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.back-btn:hover {
+    opacity: 0.8;
+}
+
+/* ===== Authentication Tabs ===== */
+
+.login-box {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    width: 496px;
+    min-height: 421.19px;
+    margin: 0 auto;
+    text-align: left;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+.auth-tabs {
+    margin-top: 2rem;
+}
+
+.tab-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.8rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    color: #666;
+    font-size: 0.9rem;
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 500;
+}
+
+.tab-btn.active {
+    color: #0066CC;
+    border-bottom-color: #0066CC;
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 500;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-instruction {
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.4;
+}
+
+.pin-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.5rem;
+    margin: 1.25rem 0;
+}
+
+.pin-input {
+    width: 100%;
+    aspect-ratio: 1;
+    text-align: center;
+    font-size: 1.125rem;
+    border: 1px solid #d7c6c6;
+    border-radius: 4px;
+}
+
+.pin-input:focus {
+    border-color: #d7c6c6;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    margin-left: -1.5rem;  /* Negative margin to extend past container padding */
+    margin-right: -1.5rem; /* Negative margin to extend past container padding */
+    margin-bottom: -1.5rem; /* Negative margin to extend past container padding */
+}
+
+/* QR Code */
+.qr-code {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.qr-code img {
+    width: 200px;
+    height: 200px;
+}
+
+.app-download {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.app-download a {
+    color: #0066CC;
+    text-decoration: none;
+}
+
+.app-download a:hover {
+    text-decoration: underline;
+}
+
+/* ===== QuickServe Section ===== */
+.quickserve {
+    margin-top: 1.5rem;/* distance/gap verticaly between quickserve(everything below) and start of login*/
+    text-align: center;
+    color: white;
+}
+
+.quickserve h3 {
+    font-family: "Ekster Medium";
+    display: flex; /* how quickserve text will be displayed between 2 lines*/
+    align-items: center; /* line postioning in realtion to*/
+    justify-content: center;
+    gap: 10px; /* distance from start of both lines away from text*/
+    margin-bottom: 1rem; /* disatnce of start of boxes and quickserve text*/
+    font-weight: normal;
+    font-size: medium;
+}
+
+.quickserve h3::before,
+.quickserve h3::after {
+    content: ""; /* need this to display line content*/ 
+    height: 1px; /* thickness of both white lines*/
+    background-color: white;
+    flex-grow: 1; /* no effect*/
+    width: 180px; /* Adjust based on desired line length */
+}
+
+.quickserve-options {
+    display: flex; /* postion of how the boxes will be placed/stacked relative to each other*/
+    justify-content: center;
+    gap: 2rem; /* the gap of space in between the 2 boxes*/
+}
+
+.quickserve-option {
+    font-family: "Ekster Medium"; /*font of the text in two boxes, ie trade track it and support*/
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem; /* size of the two boxes*/
+    border-radius: 8px; /* how rounded the edges of the boxes are*/
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    min-width: 120px; /* how wide the boxes extend, 1st box extend right, 2nd box extend left. the two white lines will also extend*/
+    transition: background-color 0.2s;
+    font-size: small;
+}
+
+.quickserve-option:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.quickserve-option i {
+    display: block; /*position of the pics in the boxes will be displayed*/
+    font-size: 1.5rem; /*Size of pic in both Trade and Support boxes*/
+    margin-bottom: 0.5rem;/*Size of margin distance between pic and text*/
+}
+
+/* Add these new styles to your styles.css */
+.qr-error-container {
+    background-color: #FFF1F1;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.qr-error-icon {
+    background-color: #0066CC;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.qr-error-icon i {
+    color: white;
+    font-size: 20px;
+}
+
+.error-message {
+    color: #FF0000;
+    font-size: 14px;
+    margin-top: 1rem;
+    font-family: 'Inter', 'Arial', sans-serif;
+}
+
+.download-text {
+    text-align: center;
+    color: #666;
+    margin: 1rem 0;
+    font-size: 14px;
+}
+
+.app-link {
+    color: #0066CC;
+    text-decoration: none;
+}
+
+.help-section {
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.alternative-login {
+    text-align: center;
+    padding: 1.4rem;
+    background-color: #F5F5F5;
+    border-radius: 0 0 10px 10px;
+    margin: 2rem -1.5rem -1.5rem -1.5rem;
+}
+
+.switch-login-link {
+    color: #0066CC;
+    text-decoration: none;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    display: block; /* Make link fill the container */
+    width: 100%;
+}
+
+.main-footer {
+    width: 100%;
+    padding: 1rem 2rem;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.footer-links {
+    font-family: Inter, sans-serif;
+    font-size: 10px;
+    color: white;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0 8px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.separator {
+    color: white;
+    margin: 0 2px;
+}
+
+.copyright {
+    padding-left: 8px;
+}
+
+/* Survey Form Styles */
+.survey-label {
+    display: block;
+    color: rgb(6, 29, 51);
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    line-height: 22px;
+    margin-bottom: 0.5rem;
+}
+
+.rating-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.rating-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.rating-option:hover {
+    border-color: var(--hover-color);
+    background-color: rgba(0, 102, 204, 0.05);
+}
+
+.rating-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+.rating-option span {
+    color: rgb(6, 29, 51);
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    min-height: 100px;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+textarea:hover {
+    border-color: var(--hover-color);
+}
